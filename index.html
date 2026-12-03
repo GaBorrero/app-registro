@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Información</title>
+  <style><?!= include_('style'); ?></style>
+</head>
+<body>
+  <section id="login" class="panel" style="max-width:460px;margin:40px auto"><h1>Acceso Comuna 19</h1><label>Correo autorizado<input id="loginEmail" type="email"></label><button id="requestCode" class="button outline">Solicitar código</button><label>Código recibido<input id="loginCode" autocomplete="one-time-code"></label><button id="signIn" class="button primary">Ingresar</button><p id="loginStatus" role="status"></p></section><div class="app-shell" id="app" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">RI</span><span>Registro<br><small>de información</small></span></div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Inicio</button>
+        <button class="nav-item" data-view="new"><span>＋</span> Nuevo registro</button>
+        <button class="nav-item" data-view="records"><span>▤</span> Mis registros</button>
+      <button id="usersNav" class="nav-item" data-view="users" hidden>Usuarios</button><button id="logout" class="nav-item">Cerrar sesión</button></nav>
+      <div class="side-footer">Prototipo · MVP</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <div class="topbar-title">Registro de información</div>
+        <span id="identity"></span>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow">PANEL PRINCIPAL</p>
+            <h1>Hola, bienvenido</h1>
+            <p class="muted">Organiza y consulta la información registrada.</p>
+          </div>
+          <button class="button primary" id="startRegister">＋ Crear registro</button>
+        </div>
+        <div class="stats">
+          <article class="stat-card"><span class="stat-icon">▤</span><span class="stat-label">Registros guardados</span><strong id="recordCount">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">◷</span><span class="stat-label">Última actividad</span><strong id="lastActivity">—</strong></article>
+        </div>
+        <div class="panel">
+          <div class="panel-heading"><div><h2>Actividad reciente</h2><p class="muted">Tus registros más recientes</p></div><button class="text-button" data-view="records">Ver todos</button></div>
+          <div id="recentList" class="record-list"><div class="empty-state"><div class="empty-icon">▤</div><h3>Aún no tienes registros</h3><p>Cuando crees registros, aparecerán aquí.</p><button class="button outline" id="emptyStart">Crear mi primer registro</button></div></div>
+        </div>
+      </section>
+
+      <section id="newView" class="view">
+        <div class="page-heading"><p class="eyebrow">FORMULARIO</p><h1 id="formTitle">Nuevo registro</h1><p class="muted">Completa la información solicitada para guardar tu registro.</p></div>
+        <div class="form-panel">
+          <form id="registrationForm">
+            <div class="form-section"><h2>Información básica</h2><p class="muted">Datos principales del registro</p>
+              <div class="form-grid">
+                <label>Nombre completo <span class="required">*</span><input name="name" required placeholder="Escribe el nombre"></label>
+                <label>Tipo de documento <span class="required">*</span><select name="documentType" required><option value="">Seleccionar</option><option>Cédula de ciudadanía</option><option>Cédula de extranjería</option><option>Pasaporte</option><option>Otro</option></select></label>
+                <label>Número de documento <span class="required">*</span><input name="documentNumber" required placeholder="Número de identificación"></label>
+                <label>Correo electrónico<input name="email" type="email" placeholder="correo@ejemplo.com"></label>
+                <label>Teléfono<input name="phone" type="tel" placeholder="Número de contacto"></label>
+                <label>Fecha de registro<input name="date" type="date"></label>
+              </div>
+            </div>
+            <div class="form-section"><h2>Detalles adicionales</h2><p class="muted">Información complementaria</p>
+              <div class="form-grid">
+                <label class="full">Categoría<select name="category"><option value="">Seleccionar categoría</option><option>Personal</option><option>Académica</option><option>Laboral</option><option>Otro</option></select></label>
+                <label class="full">Descripción<textarea name="description" rows="4" placeholder="Agrega detalles o comentarios relevantes…"></textarea></label>
+              </div>
+            </div>
+            <div class="form-actions"><button type="button" class="button outline" id="cancelForm">Cancelar</button><button type="submit" class="button primary">Guardar registro</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="recordsView" class="view">
+        <div class="page-heading"><p class="eyebrow">ARCHIVO</p><h1>Mis registros</h1><p class="muted">Consulta, filtra y administra la información guardada.</p></div>
+        <div class="panel">
+          <div class="records-toolbar"><input id="searchRecords" type="search" placeholder="Buscar por nombre o documento…"><button class="button primary" id="recordsNew">＋ Nuevo registro</button></div>
+          <div id="allRecords" class="record-list"><div class="empty-state"><h3>No hay registros disponibles</h3><p>Agrega un nuevo registro para empezar.</p></div></div>
+        </div>
+      </section>
+    <section id="usersView" class="view"><h1>Administración de usuarios</h1><div class="panel"><form id="userForm"><label>Correo<input name="email" type="email" required></label><label>Rol<select name="role"><option>Usuario</option><option>Administrador</option></select></label><label>Estado<select name="state"><option>Activo</option><option>Inactivo</option></select></label><button class="button primary">Guardar usuario</button></form><div id="usersList"></div></div></section></main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script><?!= include_('script'); ?></script>
+</body>
+</html>
